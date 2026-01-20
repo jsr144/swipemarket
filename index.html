@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwipeMarket - The Future of Second-Hand Commerce</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #1a1a1a;
+            --charcoal: #333333;
+            --gray: #6b6b6b;
+            --light-gray: #a3a3a3;
+            --border: #e5e5e5;
+            --cream: #faf9f7;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-weight: 300;
+            line-height: 1.7;
+            color: var(--charcoal);
+            background: var(--white);
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-weight: 400;
+            letter-spacing: 0.01em;
+        }
+
+        h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: var(--black);
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            color: var(--black);
+        }
+
+        p {
+            color: var(--gray);
+            margin-bottom: 20px;
+            font-size: 1rem;
+            letter-spacing: 0.01em;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 120px 0 100px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero h1 {
+            color: var(--black);
+            margin-bottom: 20px;
+        }
+
+        .hero .tagline {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--gray);
+            font-weight: 400;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        .section-intro {
+            font-size: 1.15rem;
+            max-width: 600px;
+            color: var(--charcoal);
+        }
+
+        /* Problem Section */
+        .problem-list {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            margin: 48px 0;
+        }
+
+        @media (max-width: 768px) {
+            .problem-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .problem-item {
+            text-align: center;
+            padding: 24px 0;
+        }
+
+        .problem-item .name {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.25rem;
+            color: var(--black);
+            margin-bottom: 8px;
+        }
+
+        .problem-item .issue {
+            font-size: 0.85rem;
+            color: var(--light-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .stat-callout {
+            text-align: center;
+            padding: 48px 0;
+            margin-top: 32px;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat-callout .number {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 3.5rem;
+            color: var(--black);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .stat-callout .label {
+            font-size: 0.9rem;
+            color: var(--gray);
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        /* Solution Section */
+        .solution-text {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.75rem;
+            line-height: 1.5;
+            color: var(--charcoal);
+            max-width: 700px;
+            margin-bottom: 32px;
+        }
+
+        .solution-tagline {
+            font-size: 1rem;
+            color: var(--gray);
+            font-style: italic;
+        }
+
+        /* Features */
+        .features-list {
+            margin-top: 48px;
+        }
+
+        .feature-item {
+            display: grid;
+            grid-template-columns: 140px 1fr;
+            gap: 40px;
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border);
+            align-items: start;
+        }
+
+        .feature-item:last-child {
+            border-bottom: none;
+        }
+
+        .feature-item .feature-name {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.1rem;
+            color: var(--black);
+            padding-top: 4px;
+        }
+
+        .feature-item .feature-desc {
+            color: var(--gray);
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        @media (max-width: 600px) {
+            .feature-item {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+        }
+
+        /* AV Section */
+        .av-section {
+            background: var(--cream);
+        }
+
+        .av-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 48px;
+            margin-top: 48px;
+        }
+
+        @media (max-width: 600px) {
+            .av-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .av-item h3 {
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+        }
+
+        .av-item p {
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        .av-quote {
+            margin-top: 48px;
+            padding-top: 48px;
+            border-top: 1px solid var(--border);
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.25rem;
+            font-style: italic;
+            color: var(--charcoal);
+            text-align: center;
+        }
+
+        /* Market Section */
+        .market-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin: 48px 0;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            .market-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .market-item {
+            padding: 40px 24px;
+            border: 1px solid var(--border);
+        }
+
+        .market-item .amount {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 2.75rem;
+            color: var(--black);
+            margin-bottom: 8px;
+        }
+
+        .market-item .label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--light-gray);
+            margin-bottom: 12px;
+        }
+
+        .market-item .desc {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .tailwinds {
+            margin-top: 48px;
+        }
+
+        .tailwinds h3 {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            margin-bottom: 24px;
+        }
+
+        .tailwinds ul {
+            list-style: none;
+            color: var(--gray);
+        }
+
+        .tailwinds li {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.95rem;
+        }
+
+        .tailwinds li:last-child {
+            border-bottom: none;
+        }
+
+        /* Business Model */
+        .model-grid {
+            margin-top: 48px;
+        }
+
+        .model-row {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 40px;
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .model-row:first-child {
+            border-top: 1px solid var(--border);
+        }
+
+        .model-row .stream {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.1rem;
+            color: var(--black);
+        }
+
+        .model-row .details {
+            color: var(--gray);
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 600px) {
+            .model-row {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+        }
+
+        .edge-box {
+            margin-top: 64px;
+            text-align: center;
+            padding: 48px;
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .edge-box p {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.5rem;
+            color: var(--white);
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* Funding Section */
+        .funding-section {
+            background: var(--cream);
+        }
+
+        .funding-hero {
+            text-align: center;
+            padding: 48px 0;
+            margin-bottom: 48px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .funding-hero .amount {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 4rem;
+            color: var(--black);
+        }
+
+        .funding-hero .label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--light-gray);
+            margin-top: 8px;
+        }
+
+        .allocation-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            .allocation-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .allocation-item .percent {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 2rem;
+            color: var(--black);
+            margin-bottom: 8px;
+        }
+
+        .allocation-item .use {
+            font-size: 0.85rem;
+            color: var(--gray);
+            line-height: 1.5;
+        }
+
+        /* Next Steps */
+        .steps-list {
+            list-style: none;
+            margin-top: 48px;
+            counter-reset: steps;
+        }
+
+        .steps-list li {
+            counter-increment: steps;
+            display: grid;
+            grid-template-columns: 40px 1fr;
+            gap: 24px;
+            padding: 32px 0;
+            border-bottom: 1px solid var(--border);
+            align-items: start;
+        }
+
+        .steps-list li:first-child {
+            border-top: 1px solid var(--border);
+        }
+
+        .steps-list li::before {
+            content: counter(steps);
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.5rem;
+            color: var(--light-gray);
+        }
+
+        .steps-list .step-title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.25rem;
+            color: var(--black);
+            margin-bottom: 8px;
+        }
+
+        .steps-list .step-desc {
+            font-size: 0.95rem;
+            color: var(--gray);
+            margin: 0;
+        }
+
+        /* Vision Section */
+        .vision-section {
+            background: var(--black);
+            color: var(--white);
+            padding: 100px 0;
+        }
+
+        .vision-section h2 {
+            color: var(--white);
+        }
+
+        .vision-section p {
+            color: rgba(255,255,255,0.7);
+            font-size: 1.1rem;
+            max-width: 650px;
+            line-height: 1.8;
+        }
+
+        .vision-section strong {
+            color: var(--white);
+        }
+
+        .vision-quote {
+            margin-top: 64px;
+            padding-top: 48px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.5rem;
+            font-style: italic;
+            color: rgba(255,255,255,0.9);
+            max-width: 600px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 48px 0;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
+        footer p {
+            font-size: 0.85rem;
+            color: var(--light-gray);
+            letter-spacing: 0.05em;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.75rem;
+            }
+            h2 {
+                font-size: 2rem;
+            }
+            .hero {
+                padding: 80px 0 60px;
+            }
+            section {
+                padding: 60px 0;
+            }
+            .container {
+                padding: 0 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero -->
+    <header class="hero">
+        <div class="container">
+            <h1>SwipeMarket</h1>
+            <p class="tagline">The Future of Second-Hand Commerce</p>
+        </div>
+    </header>
+
+    <!-- Problem -->
+    <section>
+        <div class="container">
+            <h2>The Problem</h2>
+            <p class="section-intro">Buying and selling used goods is broken.</p>
+
+            <div class="problem-list">
+                <div class="problem-item">
+                    <div class="name">Craigslist</div>
+                    <div class="issue">Unsafe & Outdated</div>
+                </div>
+                <div class="problem-item">
+                    <div class="name">FB Marketplace</div>
+                    <div class="issue">Cluttered</div>
+                </div>
+                <div class="problem-item">
+                    <div class="name">eBay</div>
+                    <div class="issue">High Fees</div>
+                </div>
+                <div class="problem-item">
+                    <div class="name">Poshmark</div>
+                    <div class="issue">Too Niche</div>
+                </div>
+            </div>
+
+            <div class="stat-callout">
+                <span class="number">$30B+</span>
+                <span class="label">worth of usable goods end up in landfills annually in the US alone</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution -->
+    <section>
+        <div class="container">
+            <h2>The Solution</h2>
+            <p class="solution-text">
+                A mobile-first marketplace that combines the addictive discovery of Tinder with the trust of Venmo and the convenience of autonomous delivery.
+            </p>
+            <p class="solution-tagline">
+                Swipe. Match. Chat. Pay. Receive.
+            </p>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section>
+        <div class="container">
+            <h2>Key Features</h2>
+
+            <div class="features-list">
+                <div class="feature-item">
+                    <div class="feature-name">Swipe Discovery</div>
+                    <p class="feature-desc">Personalized feed based on your interests: fashion, electronics, furniture, music gear, and more. Browse by category or let our algorithm surprise you.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-name">Smart Cart</div>
+                    <p class="feature-desc">Save items you love &mdash; but act fast. Others can outbid items out of your cart, creating urgency and fair market pricing.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-name">In-App Messaging</div>
+                    <p class="feature-desc">Negotiate prices, ask questions, and arrange details &mdash; all in one seamless thread.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-name">SwipePay Wallet</div>
+                    <p class="feature-desc">Internal payment system with instant transfers. No PayPal fees. The foundation for a full financial ecosystem.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-name">AV Delivery</div>
+                    <p class="feature-desc">Partner with autonomous vehicle networks for seamless, low-cost last-mile delivery.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Self-Driving Advantage -->
+    <section class="av-section">
+        <div class="container">
+            <h2>The Self-Driving Advantage</h2>
+            <p class="section-intro">Autonomous vehicles unlock what peer-to-peer marketplaces have never had: frictionless logistics.</p>
+
+            <div class="av-grid">
+                <div class="av-item">
+                    <h3>No Awkward Meetups</h3>
+                    <p>Items delivered directly to your door. No coordinating schedules or meeting strangers.</p>
+                </div>
+                <div class="av-item">
+                    <h3>Expanded Radius</h3>
+                    <p>Buy from anyone in your metro, not just your neighborhood.</p>
+                </div>
+                <div class="av-item">
+                    <h3>Lower Costs</h3>
+                    <p>AV delivery at one-third the cost of traditional courier services.</p>
+                </div>
+                <div class="av-item">
+                    <h3>Trust & Safety</h3>
+                    <p>No personal address exchanges. Secure handoff points protect everyone.</p>
+                </div>
+            </div>
+
+            <p class="av-quote">
+                As AV networks scale, we become the default commerce layer on top of autonomous logistics infrastructure.
+            </p>
+        </div>
+    </section>
+
+    <!-- Market Opportunity -->
+    <section>
+        <div class="container">
+            <h2>Market Opportunity</h2>
+
+            <div class="market-grid">
+                <div class="market-item">
+                    <div class="amount">$200B+</div>
+                    <div class="label">TAM</div>
+                    <div class="desc">Global second-hand goods market, growing 15% annually</div>
+                </div>
+                <div class="market-item">
+                    <div class="amount">$50B</div>
+                    <div class="label">SAM</div>
+                    <div class="desc">US mobile-first resale market</div>
+                </div>
+                <div class="market-item">
+                    <div class="amount">$500M</div>
+                    <div class="label">SOM</div>
+                    <div class="desc">5 major metros with AV delivery partnerships</div>
+                </div>
+            </div>
+
+            <div class="tailwinds">
+                <h3>Market Tailwinds</h3>
+                <ul>
+                    <li>62% of Gen Z bought second-hand in the past year</li>
+                    <li>Inflation driving value-conscious consumer behavior</li>
+                    <li>AV delivery costs dropping 40% year-over-year</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Model -->
+    <section>
+        <div class="container">
+            <h2>Business Model</h2>
+
+            <div class="model-grid">
+                <div class="model-row">
+                    <div class="stream">Transaction Fee</div>
+                    <p class="details">5% on completed sales (vs. 13% eBay, 20% Poshmark)</p>
+                </div>
+                <div class="model-row">
+                    <div class="stream">SwipePay Float</div>
+                    <p class="details">Interest earned on wallet balances</p>
+                </div>
+                <div class="model-row">
+                    <div class="stream">Promoted Listings</div>
+                    <p class="details">Sellers pay for visibility boost</p>
+                </div>
+                <div class="model-row">
+                    <div class="stream">Delivery Margin</div>
+                    <p class="details">Markup on AV delivery coordination</p>
+                </div>
+                <div class="model-row">
+                    <div class="stream">Premium</div>
+                    <p class="details">Power sellers: unlimited listings, analytics, priority support</p>
+                </div>
+            </div>
+
+            <div class="edge-box">
+                <p>We're the only platform optimizing for<br>discovery + local + delivery</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Funding -->
+    <section class="funding-section">
+        <div class="container">
+            <h2>Funding</h2>
+
+            <div class="funding-hero">
+                <div class="amount">$1.5M</div>
+                <div class="label">Pre-Seed Round</div>
+            </div>
+
+            <div class="allocation-grid">
+                <div class="allocation-item">
+                    <div class="percent">50%</div>
+                    <div class="use">Engineering</div>
+                </div>
+                <div class="allocation-item">
+                    <div class="percent">20%</div>
+                    <div class="use">AV Partnerships</div>
+                </div>
+                <div class="allocation-item">
+                    <div class="percent">20%</div>
+                    <div class="use">Marketing</div>
+                </div>
+                <div class="allocation-item">
+                    <div class="percent">10%</div>
+                    <div class="use">Operations</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Next Steps -->
+    <section>
+        <div class="container">
+            <h2>Next Steps</h2>
+
+            <ul class="steps-list">
+                <li>
+                    <div>
+                        <div class="step-title">Validate AV Partnerships</div>
+                        <p class="step-desc">Conversations with Waymo, Nuro, and regional AV operators</p>
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <div class="step-title">Build MVP</div>
+                        <p class="step-desc">Swipe interface, messaging, basic listings</p>
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <div class="step-title">Pilot in Phoenix</div>
+                        <p class="step-desc">Highest AV density, strong second-hand culture</p>
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <div class="step-title">Iterate on SwipePay</div>
+                        <p class="step-desc">Wallet functionality, trust scoring system</p>
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <div class="step-title">Expand</div>
+                        <p class="step-desc">Second market in LA or Austin based on AV availability</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Vision -->
+    <section class="vision-section">
+        <div class="container">
+            <h2>The Vision</h2>
+            <p>
+                SwipeMarket starts as the best way to buy and sell used goods locally.
+            </p>
+            <p>
+                But the <strong>SwipePay wallet</strong> is the wedge into something bigger &mdash; a full peer-to-peer commerce and payments ecosystem. Every transaction builds trust scores. Every delivery trains our logistics layer. Every user becomes part of a circular economy network.
+            </p>
+            <p>
+                <strong>We're not building a marketplace. We're building the infrastructure for how people will exchange value in the autonomous age.</strong>
+            </p>
+            <p class="vision-quote">
+                "The best time to build on top of autonomous infrastructure was yesterday. The second best time is now."
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>SwipeMarket &copy; 2026</p>
+        </div>
+    </footer>
+
+</body>
+</html>
